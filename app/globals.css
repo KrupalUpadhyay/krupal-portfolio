@@ -1271,8 +1271,8 @@ h2 em {
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 
 .cert-card {
@@ -1287,8 +1287,8 @@ h2 em {
 .cert-thumb {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  padding: 0;
+  aspect-ratio: 16 / 10;
+  padding: 8px;
   border: 0;
   border-bottom: 1px solid var(--line);
   background: #ffffff;
@@ -1298,6 +1298,10 @@ h2 em {
 
 .cert-thumb--dark {
   background: #0b111a;
+}
+
+.cert-thumb--cover {
+  padding: 0;
 }
 
 .cert-thumb img {
@@ -1324,7 +1328,7 @@ h2 em {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 20px;
+  padding: 16px;
   text-align: center;
   background: radial-gradient(
     circle at 50% 40%,
@@ -1350,22 +1354,22 @@ h2 em {
 
 .cert-zoom {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 8px;
+  bottom: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
+  gap: 4px;
+  padding: 4px 7px;
   border-radius: 20px;
   background: rgba(9, 12, 18, 0.82);
   border: 1px solid rgba(164, 184, 207, 0.25);
   color: #dbeaff;
-  font-size: 9px;
+  font-size: 8px;
   backdrop-filter: blur(8px);
 }
 
 .cert-body {
-  padding: 16px 18px 18px;
+  padding: 13px 14px 14px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1386,9 +1390,9 @@ h2 em {
 }
 
 .cert-body h4 {
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 8px 0 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0 12px;
   color: var(--text);
   font-weight: 600;
 }
@@ -1456,13 +1460,13 @@ h2 em {
 }
 
 .cert-modal {
-  width: min(640px, 100%);
+  width: min(520px, 100%);
   max-height: 92vh;
   overflow-y: auto;
   background: #0f1622;
   border: 1px solid rgba(164, 184, 207, 0.25);
   border-radius: 12px;
-  padding: 20px;
+  padding: 18px;
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
 }
 
@@ -1471,11 +1475,11 @@ h2 em {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .cert-modal-head h3 {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.4;
   margin: 6px 0 0;
 }
@@ -1499,11 +1503,14 @@ h2 em {
 
 .cert-modal-frame {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
+  max-height: 58vh;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: #090c12;
+  display: grid;
+  place-items: center;
 }
 
 .cert-modal-frame.has-img {
@@ -1712,13 +1719,14 @@ h2 em {
 /* Tablet & Small Desktop */
 @media (max-width: 1024px) {
   .cert-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (max-width: 900px) {
   .interest-grid,
-  .achievement-grid {
+  .achievement-grid,
+  .cert-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1913,6 +1921,67 @@ h2 em {
     padding-top: 32px;
   }
 
+  .cert-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cert-card {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: stretch;
+  }
+
+  .cert-thumb {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 92px;
+    padding: 6px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .cert-thumb--cover {
+    padding: 0;
+  }
+
+  .cert-zoom {
+    display: none;
+  }
+
+  .cert-body {
+    padding: 11px 13px;
+  }
+
+  .cert-body h4 {
+    font-size: 12px;
+    margin: 4px 0 9px;
+  }
+
+  .cert-actions {
+    padding-top: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cert-modal-backdrop {
+    padding: 12px;
+  }
+
+  .cert-modal {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .cert-modal-head h3 {
+    font-size: 14px;
+  }
+
+  .cert-modal-frame {
+    aspect-ratio: 1 / 1;
+    max-height: 48vh;
+  }
+
   .contact-section {
     padding-top: 70px;
     padding-bottom: 55px;
@@ -1946,8 +2015,12 @@ h2 em {
 }
 
 @media (max-width: 520px) {
-  .cert-grid {
-    grid-template-columns: 1fr;
+  .cert-card {
+    grid-template-columns: 78px 1fr;
+  }
+
+  .cert-thumb {
+    min-height: 78px;
   }
 
   .org-header {
@@ -1959,10 +2032,6 @@ h2 em {
     height: 54px;
     border-radius: 12px;
     padding: 6px;
-  }
-
-  .cert-modal {
-    padding: 14px;
   }
 }
 
