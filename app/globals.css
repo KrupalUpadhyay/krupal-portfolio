@@ -673,6 +673,8 @@ h2 em {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.045),
     0 16px 38px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
   transition: 0.25s;
   overflow: hidden;
 }
@@ -719,6 +721,11 @@ h2 em {
   overflow: hidden;
   cursor: pointer;
   display: block;
+}
+
+.media-preview-btn--light {
+  background: #ffffff;
+  padding: 6px;
 }
 
 .media-preview-btn img {
@@ -815,6 +822,13 @@ h2 em {
 
 .project-body {
   padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-body .tag-row {
+  margin-bottom: 18px;
 }
 
 .project-type {
@@ -836,7 +850,7 @@ h2 em {
 
 .project-foot {
   border-top: 1px solid var(--line);
-  margin-top: 20px;
+  margin-top: auto;
   padding-top: 14px;
   display: flex;
   justify-content: space-between;
@@ -1097,7 +1111,7 @@ h2 em {
 
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -1141,6 +1155,8 @@ h2 em {
   background: linear-gradient(145deg, rgba(20, 31, 45, 0.92), #0c131d);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   min-height: 190px;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.25s, border-color 0.25s;
 }
 
@@ -1184,7 +1200,8 @@ h2 em {
 }
 
 .achievement-proof {
-  margin-top: 12px;
+  margin-top: 14px;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1542,6 +1559,10 @@ h2 em {
   place-items: center;
 }
 
+.media-modal-frame.is-light {
+  background: #ffffff;
+}
+
 .media-modal-frame img {
   width: 100%;
   max-height: 70vh;
@@ -1725,6 +1746,7 @@ h2 em {
 
 @media (max-width: 900px) {
   .interest-grid,
+  .education-grid,
   .achievement-grid,
   .cert-grid {
     grid-template-columns: repeat(2, 1fr);

@@ -46,6 +46,7 @@ interface MediaPreview {
   title: string;
   src: string;
   alt: string;
+  surface?: 'dark' | 'light';
   citationLabel?: string;
   citationUrl?: string;
 }
@@ -250,15 +251,15 @@ export default function Portfolio() {
           <HeroOrbital avatarSrc={profile.avatar} avatarAlt={profile.name} />
           <div className="float-card fc-one">
             <span>FOCUS</span>
-            <strong>AI Engineering</strong>
-            <small>Agents, MCPs &amp; LLM inference</small>
+            <strong>Multimodal AI &amp; Agents</strong>
+            <small>vLLM, QLoRA, LangGraph &amp; MCP</small>
           </div>
           <div className="float-card fc-two">
-            <span>PERCEPTION</span>
-            <strong>Computer Vision</strong>
-            <small>PyTorch, RADAR &amp; LiDAR</small>
+            <span>VISION &amp; SEARCH</span>
+            <strong>CV &amp; Retrieval</strong>
+            <small>YOLO, ByteTrack, FAISS &amp; LTR</small>
           </div>
-          <div className="art-index">01 / AI ENGINEERING PORTFOLIO</div>
+          <div className="art-index">01 / ML ENGINEER PORTFOLIO</div>
         </div>
 
         <a className="scroll-cue" href="#about">
@@ -269,16 +270,16 @@ export default function Portfolio() {
       <section className="ticker" aria-label="Areas of focus">
         <div>
           {[
-            'AI ENGINEERING',
-            'AI AGENTS',
-            'MCP INTEGRATIONS',
-            'LLM INFERENCE',
-            'PYTORCH',
-            'FASTAPI',
+            'MULTIMODAL AI',
+            'AI AGENTS & MCP',
             'COMPUTER VISION',
-            'RAG SYSTEMS',
-            'AI ENGINEERING',
-            'AI AGENTS',
+            'VLLM & QLORA',
+            'RETRIEVAL & LTR',
+            'FASTAPI',
+            'PYTORCH',
+            'RADAR / LIDAR',
+            'MULTIMODAL AI',
+            'AI AGENTS & MCP',
           ].map((x, i) => (
             <span key={i}>
               {x}
@@ -292,7 +293,7 @@ export default function Portfolio() {
         <SectionHead
           eyebrow="01 / ABOUT"
           title="Curiosity, engineered."
-          copy="I work across AI engineering, agentic LLM workflows, and computer vision — turning research ideas and foundation models into reliable, deployable systems."
+          copy="I work across multimodal AI, computer vision, and agentic LLM systems — turning research ideas and foundation models into reliable, benchmarked deployments."
         />
         <div className="interest-grid">
           {interests.map((it, i) => (
@@ -333,7 +334,7 @@ export default function Portfolio() {
           <SectionHead
             eyebrow="02 / SELECTED WORK"
             title="Systems built to ship."
-            copy="Projects spanning AI inference orchestration, agentic RAG assistants, hybrid retrieval, and visual intelligence."
+            copy="Real-world systems across event-driven multimodal video reasoning, multi-tenant MCP/LangGraph agents, AI inference orchestration, and hybrid retrieval."
           />
           <div className="project-grid">
             {projects.map((p) => (
@@ -361,13 +362,14 @@ export default function Portfolio() {
                 <div className="project-graphic project-media">
                   <button
                     type="button"
-                    className="media-preview-btn"
+                    className={`media-preview-btn${p.mediaSurface === 'light' ? ' media-preview-btn--light' : ''}`}
                     onClick={() =>
                       setActiveMedia({
                         eyebrow: `${p.num} / ${p.type}`,
                         title: p.name,
                         src: p.media,
                         alt: p.mediaAlt,
+                        surface: p.mediaSurface,
                         citationLabel: p.citationLabel,
                       })
                     }
@@ -380,7 +382,7 @@ export default function Portfolio() {
                       decoding="async"
                     />
                     <span className="media-pill">
-                      <Expand size={11} /> Expand GIF
+                      <Expand size={11} /> Expand
                     </span>
                   </button>
                   <span className="media-citation">{p.citationLabel}</span>
@@ -748,8 +750,8 @@ export default function Portfolio() {
             <em>Let&apos;s build something.</em>
           </h2>
           <p>
-            Open to AI Engineering, AI Agents, and Computer Vision roles, as
-            well as research collaborations and systems engineering conversations.
+            Open to ML Engineering, Multimodal AI, Computer Vision, and Agentic
+            LLM Systems roles, as well as research collaborations.
           </p>
           <a className="button primary" href={`mailto:${profile.email}`}>
             Start a conversation <ArrowUpRight size={16} />
@@ -758,6 +760,10 @@ export default function Portfolio() {
             <a href={`mailto:${profile.email}`}>
               <Mail size={16} />
               {profile.email}
+            </a>
+            <a href={`mailto:${profile.academicEmail}`}>
+              <GraduationCap size={16} />
+              {profile.academicEmail}
             </a>
             <span>
               <MapPin size={16} />
@@ -920,7 +926,9 @@ export default function Portfolio() {
               </button>
             </div>
 
-            <div className="media-modal-frame">
+            <div
+              className={`media-modal-frame${activeMedia.surface === 'light' ? ' is-light' : ''}`}
+            >
               <img src={activeMedia.src} alt={activeMedia.alt} />
             </div>
 

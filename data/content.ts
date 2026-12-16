@@ -16,6 +16,7 @@ export interface Project {
   note: string;
   media: string;
   mediaAlt: string;
+  mediaSurface?: 'dark' | 'light';
   citationLabel: string;
   citationUrl?: string;
 }
@@ -85,15 +86,16 @@ export const profile = {
   brand: 'Krupal',
   name: 'Krupal Upadhyay',
   email: 'ukrupal223@gmail.com',
+  academicEmail: 'm25cps012@iitj.ac.in',
   github: 'https://github.com/KrupalUpadhyay',
   linkedin: 'https://www.linkedin.com/in/krupal-upadhyay-a947b2231/',
   phone: '+91 8469405908',
   headlineLead: 'Engineering ',
-  headlineAccent: 'AI agents, LLM systems',
-  headlineTail: ' & computer vision.',
+  headlineAccent: 'multimodal AI, agents',
+  headlineTail: ' & retrieval systems.',
   intro:
-    'M.Tech student in Cyber Physical Systems at IIT Jodhpur focused on AI Engineering, AI agents, and Computer Vision. I build production-ready AI systems with PyTorch, FastAPI, and Docker — spanning scalable LLM inference, tool-using AI agents, Model Context Protocol (MCP) servers, RAG pipelines, and real-time visual perception.',
-  status: 'M.Tech CPS @ IIT Jodhpur · AI Engineering · Agents · Vision',
+    'M.Tech student in Cyber Physical Systems at IIT Jodhpur focused on Multimodal AI, Computer Vision, and Agentic LLM Systems. I build end-to-end production systems with PyTorch, FastAPI, vLLM, and Docker — spanning event-driven video reasoning, LangGraph + MCP investigation agents, QLoRA fine-tuning, and hybrid retrieval & ranking.',
+  status: 'M.Tech CPS @ IIT Jodhpur · Multimodal AI · Agents · Retrieval',
   avatar: '/github_pp.jpg',
   affiliationLogo: '/logos/iitj.png',
   affiliationName: 'IIT Jodhpur',
@@ -102,27 +104,27 @@ export const profile = {
 export const interests: Interest[] = [
   {
     n: '01',
-    title: 'AI Agents & MCP Systems',
-    desc: 'Tool-using AI agents, Model Context Protocol (MCP) integrations, multi-step reasoning, RAG pipelines and LLM inference.',
-    tags: ['AI Agents', 'MCPs', 'LLM Inference'],
+    title: 'Multimodal AI & Video Reasoning',
+    desc: 'Event-driven vision-language pipelines, QLoRA fine-tuning, vLLM serving (4-bit quantization, prefix caching) and structured JSON output.',
+    tags: ['Qwen2.5-VL', 'vLLM', 'QLoRA'],
   },
   {
     n: '02',
-    title: 'AI Engineering & Backends',
-    desc: 'High-throughput FastAPI services, semantic caching, hybrid retrieval, structured evaluation and Dockerized deployment.',
-    tags: ['FastAPI', 'RAG', 'Docker'],
+    title: 'AI Agents, MCP & Backends',
+    desc: 'LangGraph multi-step agents, Model Context Protocol (MCP) tools, PostgreSQL row-level security, FastAPI services and Pydantic contracts.',
+    tags: ['LangGraph', 'MCP', 'FastAPI'],
   },
   {
     n: '03',
     title: 'Computer Vision & Industrial AI',
-    desc: 'Real-time object detection, PPE & safety monitoring, defect-pattern inspection and camera inference pipelines.',
-    tags: ['PyTorch', 'YOLOv8', 'OpenCV'],
+    desc: 'YOLOv8/YOLO11 object detection, ByteTrack & DeepSORT tracking, ONNX real-time inference and OpenCV defect inspection.',
+    tags: ['PyTorch', 'YOLO / ByteTrack', 'OpenCV'],
   },
   {
     n: '04',
-    title: 'Spatial & Autonomous Perception',
-    desc: 'RADAR Doppler motion understanding, incremental neural LiDAR mapping and 3D scene representation.',
-    tags: ['RADAR', 'LiDAR', '3D Mapping'],
+    title: 'Retrieval, Ranking & 3D Sensing',
+    desc: 'Hybrid BM25 + FAISS search with RRF & XGBoost Learning-to-Rank, alongside RADAR motion cues and neural LiDAR mapping.',
+    tags: ['FAISS / LTR', 'RADAR', 'LiDAR'],
   },
 ];
 
@@ -130,54 +132,58 @@ export const projects: Project[] = [
   {
     num: '01',
     name: 'TalentGraph',
-    type: 'Hybrid retrieval · Learning to Rank',
-    desc: 'A candidate–job matching system combining BM25 lexical retrieval and MiniLM dense embeddings, with eight engineered compatibility features and an XGBoost ranking model.',
-    stack: ['BM25', 'MiniLM', 'FAISS', 'XGBoost', 'FastAPI', 'Streamlit'],
+    type: 'Hybrid Retrieval & Learning-to-Rank',
+    desc: 'Job-matching engine over 2,082 postings fusing BM25 lexical search and MiniLM/FAISS dense embeddings via Reciprocal Rank Fusion (RRF), re-ranked by an XGBoost Learning-to-Rank model across 8 compatibility features and served via FastAPI & Streamlit.',
+    stack: ['Python', 'BM25', 'MiniLM', 'RRF', 'FAISS', 'XGBoost', 'FastAPI', 'Streamlit', 'Docker'],
     accent: 'violet',
     href: 'https://github.com/KrupalUpadhyay/TalentGraph',
-    note: '2K+ job postings · Docker-ready inference app',
-    media: '/artifacts/graph-retrieval.gif',
-    mediaAlt: 'Interactive graph retrieval and node exploration demonstration',
-    citationLabel: 'Reference visual: GraphRAG UI (MIT)',
+    note: '2,082 postings · Hit@10 15.4% · nDCG@10 0.087 (78-pair eval)',
+    media: '/artifacts/talentgraph-eval.png',
+    mediaAlt: 'TalentGraph evaluation plot comparing skills label against composite score',
+    mediaSurface: 'light',
+    citationLabel: 'Evaluation plot · KrupalUpadhyay/TalentGraph',
   },
   {
     num: '02',
     name: 'NEXUS',
     type: 'AI inference orchestration',
-    desc: 'An inference orchestration platform with semantic caching, model adapters, live observability and explainable routing decisions. Orion is a Random Forest routing policy evaluated in a simulated benchmark environment.',
-    stack: ['Python', 'Random Forest', 'Semantic Caching', 'FastAPI', 'Observability'],
+    desc: 'An inference orchestration platform with semantic caching, model adapters, live REST/WebSocket observability, and explainable decision telemetry. Orion is a trained Random Forest policy evaluated in a simulated benchmark environment.',
+    stack: ['Python', 'Random Forest', 'Semantic Caching', 'FastAPI', 'WebSockets', 'React'],
     accent: 'blue',
     href: 'https://github.com/KrupalUpadhyay/NEXUS-Intelligent-AI-Inference-Fabric',
-    note: '91.9% held-out validation accuracy in the simulated evaluation environment',
-    media: '/artifacts/nexus-agentflow.gif',
-    mediaAlt: 'Agentic LLM orchestration and multi-node workflow demonstration',
-    citationLabel: 'Reference visual: Flowise AgentFlow (Apache-2.0)',
+    note: '91.9% held-out validation accuracy · Live telemetry dashboard',
+    media: '/artifacts/nexus-dashboard.png',
+    mediaAlt: 'NEXUS Control Plane overview dashboard showing live request lifecycle and telemetry',
+    mediaSurface: 'dark',
+    citationLabel: 'Control plane UI · KrupalUpadhyay/NEXUS',
   },
   {
     num: '03',
-    name: 'OpsActionAI',
-    type: 'Local business intelligence assistant',
-    desc: 'A locally deployable assistant for conversational analysis of uploaded business reports, with PDF ingestion, text extraction, contextual retrieval and LLM-powered question answering.',
-    stack: ['FastAPI', 'Ollama', 'Python', 'RAG', 'PDF Processing'],
+    name: 'OpsAction AI',
+    type: 'Multi-Tenant AI Investigation Platform',
+    desc: 'Multi-tenant operations platform turning business questions into evidence-backed investigation reports via a Gemini-powered LangGraph agent selecting tenant-scoped DuckDB Analytics and Documents MCP tools under PostgreSQL RLS (Supabase), Pydantic contracts, and human-approved actions.',
+    stack: ['Python', 'FastAPI', 'Gemini', 'LangGraph', 'MCP', 'Supabase', 'PostgreSQL', 'DuckDB', 'AWS Lightsail'],
     accent: 'cyan',
     href: 'https://github.com/KrupalUpadhyay/OpsAction-AI',
-    note: 'Designed to keep sensitive report data within the local environment',
-    media: '/artifacts/rag-pdf.gif',
-    mediaAlt: 'Local Ollama PDF retrieval-augmented generation chat workflow',
-    citationLabel: 'Reference visual: LLama3-ChatPDF (MIT)',
+    note: '84 backend tests · Capped 6-round / 12-call MCP agent',
+    media: '/artifacts/opsaction-workspace.png',
+    mediaAlt: 'OpsAction AI multi-tenant workspace overview and investigation dashboard',
+    mediaSurface: 'light',
+    citationLabel: 'Product UI · KrupalUpadhyay/OpsAction-AI',
   },
   {
     num: '04',
-    name: 'ActionLens',
-    type: 'Vision-language camera extraction',
-    desc: 'A camera-first vision-language app that scans physical items — event flyers, business cards, receipts, Wi-Fi details and tracking labels — over WebSockets via FastAPI and Gemini Vision to surface one-tap structured actions.',
-    stack: ['React', 'FastAPI', 'WebSockets', 'Gemini Vision', 'Pydantic', 'Python'],
+    name: 'FrameSpec',
+    type: 'Event-Driven Multimodal Video Reasoning',
+    desc: 'Event-driven video AI engine pairing a YOLO11s + ByteTrack edge gate (filtering 97.99% of redundant frames) with a QLoRA fine-tuned Qwen2.5-VL-7B served via vLLM (4-bit quantization, prefix caching) behind FastAPI to output Pydantic-validated JSON safety alerts.',
+    stack: ['Python', 'PyTorch', 'Qwen2.5-VL-7B', 'QLoRA', 'vLLM', 'YOLO11', 'ByteTrack', 'FastAPI', 'Docker'],
     accent: 'orange',
-    href: 'https://github.com/KrupalUpadhyay/ActionLens',
-    note: 'Live camera frames → structured JSON actions',
-    media: '/artifacts/ocr-actionlens.gif',
-    mediaAlt: 'Visual OCR and structured document extraction demonstration',
-    citationLabel: 'Reference visual: PaddleOCR (Apache-2.0)',
+    href: 'https://github.com/KrupalUpadhyay/FrameSpec',
+    note: '10.6× faster TTFT (8.75s → 824ms) · -5.7 GB VRAM · 97.2% risk accuracy (A30)',
+    media: '/artifacts/framespec-ui.png',
+    mediaAlt: 'FrameSpec live event analysis UI showing keyframe bounding boxes and JSON risk output',
+    mediaSurface: 'dark',
+    citationLabel: 'Live engineering UI · KrupalUpadhyay/FrameSpec',
   },
 ];
 
@@ -237,19 +243,11 @@ export const education: EducationItem[] = [
   },
   {
     period: '2021',
-    degree: 'Senior Secondary · Class XII',
-    school: 'Gujarat Secondary and Higher Secondary Education Board',
+    degree: 'Class XII (PCM)',
+    school: 'Riverdale Academy · GSEB',
     grade: '83.23%',
     logo: '/logos/gseb.png',
-    logoAlt: 'GSEB logo',
-  },
-  {
-    period: '2019',
-    degree: 'Secondary · Class X',
-    school: 'Gujarat Secondary and Higher Secondary Education Board',
-    grade: '75.83%',
-    logo: '/logos/gseb.png',
-    logoAlt: 'GSEB logo',
+    logoAlt: 'Riverdale Academy and GSEB logo',
   },
 ];
 
@@ -268,7 +266,7 @@ export const experience: ExperienceItem[] = [
     role: 'Machine Learning Intern',
     org: 'Larsen & Toubro · Energy Hydrocarbon',
     place: 'Vadodara, Gujarat · On-site',
-    desc: 'Developed computer-vision workflows for industrial safety monitoring and radiographic weld inspection, including YOLOv8-based PPE/person detection, on-field camera inference, and image-processing methods for defect-pattern analysis.',
+    desc: 'Fine-tuned YOLOv8 models for safety-critical PPE classes (helmets, jumpsuits, person; 0.96–0.98 normalized confusion matrix diagonal), exported to ONNX with DeepSORT multi-object tracking and frame skipping for real-time field camera inference, and built an OpenCV weld-radiograph defect pipeline (CLAHE, thresholding, Sobel edges, morphology).',
     logo: '/logos/lt.jpg',
     logoAlt: 'Larsen & Toubro logo',
   },
@@ -277,12 +275,12 @@ export const experience: ExperienceItem[] = [
     role: 'Intern',
     org: 'CSRBOX · IBM SkillsBuild',
     place: 'Remote',
-    desc: 'Worked on conversational AI applications using IBM Watson Assistant, NLP dialogue flows and backend-integrated structured interactions.',
+    desc: 'Built a conversational assistant on IBM Watson Assistant, designing intents and NLP dialogue flows integrated with backend services to automate responses to structured user requests.',
     logo: '/logos/csrbox-ibm.png',
     logoAlt: 'CSRBOX and IBM SkillsBuild logo',
   },
   {
-    period: '2026',
+    period: 'Jun 2026',
     role: 'Teaching Assistant · 3DVSS',
     org: 'BITS Pilani, Goa Campus',
     place: 'Academic contribution',
@@ -322,7 +320,7 @@ export const achievements: AchievementItem[] = [
 ];
 
 /**
- * Certification photos (1080x1080) inside `/public/certifications/` and verification links (`url`).
+ * Certification photos inside `/public/certifications/` and verification links (`url`).
  */
 export const certifications: CertificationItem[] = [
   {
@@ -439,21 +437,29 @@ export const certifications: CertificationItem[] = [
     surface: 'dark',
     fit: 'cover',
   },
+  {
+    id: '16',
+    title: 'Fine-tuning Language Models (The LLM Course)',
+    issuer: 'Hugging Face',
+    date: 'Dec 2026',
+    image: '/certifications/HuggingFace-Fine-Tuning-LLM.webp',
+    url: '',
+  },
 ];
 
 export const skills: SkillGroup[] = [
-  { group: 'Languages', items: ['Python', 'C++', 'C', 'Java', 'SQL'] },
+  { group: 'Languages', items: ['Python', 'C++', 'SQL', 'C', 'JavaScript'] },
   {
-    group: 'AI / ML / Computer Vision',
-    items: ['PyTorch', 'Scikit-learn', 'OpenCV', 'YOLO', 'NumPy', 'Pandas', 'Open3D', 'Generative AI', 'RAG'],
+    group: 'ML & Vision',
+    items: ['PyTorch', 'Transformers', 'PEFT', 'XGBoost', 'Scikit-Learn', 'OpenCV', 'YOLO', 'ByteTrack', 'Open3D'],
   },
   {
-    group: 'Backend & Systems',
-    items: ['FastAPI', 'Flask', 'REST APIs', 'PostgreSQL', 'Redis', 'Docker', 'Linux', 'Git'],
+    group: 'LLM & Search',
+    items: ['vLLM', 'ONNX', 'bitsandbytes', 'FAISS', 'BM25', 'LangGraph', 'MCP', 'Gemini API', 'RAG', 'Ollama'],
   },
   {
-    group: 'AI Infrastructure',
-    items: ['Ollama', 'LLM Inference', 'Prompt Engineering', 'Model Routing', 'Semantic Caching', 'WebSockets'],
+    group: 'Systems & Infra',
+    items: ['FastAPI', 'Docker', 'PostgreSQL', 'Supabase', 'DuckDB', 'Pydantic', 'Linux', 'Git', 'AWS'],
   },
   { group: 'Embedded & Robotics', items: ['Arduino', 'Raspberry Pi', 'Sensor Integration'] },
 ];

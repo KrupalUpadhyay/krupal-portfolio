@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Krupal Upadhyay — AI Engineering, AI Agents & Computer Vision',
+  title: 'Krupal Upadhyay — Multimodal AI, Vision & LLM Systems',
   description:
-    'Portfolio of Krupal Upadhyay — AI Engineering, agentic LLM systems, computer vision, and autonomous perception research at IIT Jodhpur.',
+    'Portfolio of Krupal Upadhyay — ML Engineer at IIT Jodhpur building Multimodal AI & Vision, Retrieval & Ranking, and Agentic LLM Systems.',
   metadataBase: new URL('https://krupal-upadhyay.vercel.app'),
   openGraph: {
-    title: 'Krupal Upadhyay — AI Engineering, Agents & Computer Vision',
+    title: 'Krupal Upadhyay — Multimodal AI, Vision & LLM Systems',
     description:
-      'Building AI agents, LLM orchestration systems, and computer vision pipelines.',
+      'Building event-driven video reasoning, multi-tenant MCP/LangGraph agents, and hybrid retrieval systems.',
     type: 'website',
   },
 };
